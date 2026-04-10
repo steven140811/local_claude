@@ -391,7 +391,7 @@ export function MessageSelector({
             </Box>
           </>}
         {!messageToRestore && <Text dimColor italic>
-            {exitState.pending ? <>Press {exitState.keyName} again to exit</> : <>
+            {exitState.pending ? <>再次按 {exitState.keyName} 退出</> : <>
                 {!error && hasMessagesToSelect && 'Enter to continue · '}Esc to
                 exit
               </>}

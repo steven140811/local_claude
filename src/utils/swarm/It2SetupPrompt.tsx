@@ -181,7 +181,7 @@ export function It2SetupPrompt(t0) {
         });
       }
       options.push({
-        label: "Cancel",
+        label: "取消",
         value: "cancel",
         description: "Skip teammate spawning for now"
       });
@@ -209,7 +209,7 @@ export function It2SetupPrompt(t0) {
     }
     function renderInstallFailed() {
       const options_0 = [{
-        label: "Try again",
+        label: "重试",
         value: "retry",
         description: "Retry the installation"
       }];
@@ -221,7 +221,7 @@ export function It2SetupPrompt(t0) {
         });
       }
       options_0.push({
-        label: "Cancel",
+        label: "取消",
         value: "cancel",
         description: "Skip teammate spawning for now"
       });
@@ -256,7 +256,7 @@ export function It2SetupPrompt(t0) {
     }
     function renderFailed() {
       const options_1 = [{
-        label: "Try again",
+        label: "重试",
         value: "retry",
         description: "Verify the connection again"
       }];
@@ -268,7 +268,7 @@ export function It2SetupPrompt(t0) {
         });
       }
       options_1.push({
-        label: "Cancel",
+        label: "取消",
         value: "cancel",
         description: "Skip teammate spawning for now"
       });
@@ -341,7 +341,7 @@ export function It2SetupPrompt(t0) {
   }
   let t15;
   if ($[29] !== exitState || $[30] !== step) {
-    t15 = step !== "installing" && step !== "verifying" && step !== "success" && <Text dimColor={true} italic={true}>{exitState.pending ? <>Press {exitState.keyName} again to exit</> : <>Esc to cancel</>}</Text>;
+    t15 = step !== "installing" && step !== "verifying" && step !== "success" && <Text dimColor={true} italic={true}>{exitState.pending ? <>再次按 {exitState.keyName} 退出</> : <>Esc 取消</>}</Text>;
     $[29] = exitState;
     $[30] = step;
     $[31] = t15;

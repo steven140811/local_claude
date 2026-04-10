@@ -114,7 +114,7 @@ export function SelectEventMode(t0) {
   }
   let t9;
   if ($[19] !== onCancel || $[20] !== subtitle || $[21] !== t8) {
-    t9 = <Dialog title="Hooks" subtitle={subtitle} onCancel={onCancel}>{t8}</Dialog>;
+    t9 = <Dialog title="Hooks 钩子" subtitle={subtitle} onCancel={onCancel}>{t8}</Dialog>;
     $[19] = onCancel;
     $[20] = subtitle;
     $[21] = t8;

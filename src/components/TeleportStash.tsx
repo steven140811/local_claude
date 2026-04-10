@@ -88,7 +88,7 @@ export function TeleportStash({
       </Box>;
   }
   const showFileCount = changedFiles.length > 8;
-  return <Dialog title="Working Directory Has Changes" onCancel={onCancel}>
+  return <Dialog title="工作目录有未保存的更改" onCancel={onCancel}>
       <Text>
         Teleport will switch git branches. The following changes were found:
       </Text>

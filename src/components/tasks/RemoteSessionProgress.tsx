@@ -188,7 +188,7 @@ export function RemoteSessionProgress(t0) {
   if (session.status === "completed") {
     let t1;
     if ($[2] === Symbol.for("react.memo_cache_sentinel")) {
-      t1 = <Text bold={true} color="success" dimColor={true}>done</Text>;
+      t1 = <Text bold={true} color="success" dimColor={true}>完成</Text>;
       $[2] = t1;
     } else {
       t1 = $[2];

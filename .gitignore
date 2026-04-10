@@ -2,3 +2,7 @@ node_modules/
 dist/
 cli
 cli-dev
+cli-dev.exe
+cli.exe
+*.exe
+.claude/

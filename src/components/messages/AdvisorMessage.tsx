@@ -123,7 +123,7 @@ export function AdvisorMessage(t0) {
       {
         let t1;
         if ($[24] !== block.content.text || $[25] !== verbose) {
-          t1 = verbose ? <Text dimColor={true}>{block.content.text}</Text> : <Text dimColor={true}>{figures.tick} Advisor has reviewed the conversation and will apply the feedback <CtrlOToExpand /></Text>;
+          t1 = verbose ? <Text dimColor={true}>{block.content.text}</Text> : <Text dimColor={true}>{figures.tick} 顾问已审查对话并将应用反馈 <CtrlOToExpand /></Text>;
           $[24] = block.content.text;
           $[25] = verbose;
           $[26] = t1;
@@ -137,7 +137,7 @@ export function AdvisorMessage(t0) {
       {
         let t1;
         if ($[27] === Symbol.for("react.memo_cache_sentinel")) {
-          t1 = <Text dimColor={true}>{figures.tick} Advisor has reviewed the conversation and will apply the feedback</Text>;
+          t1 = <Text dimColor={true}>{figures.tick} 顾问已审查对话并将应用反馈</Text>;
           $[27] = t1;
         } else {
           t1 = $[27];

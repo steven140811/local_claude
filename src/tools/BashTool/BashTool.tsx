@@ -173,7 +173,7 @@ export function isSearchOrReadBashCommand(command: string): {
 
 /**
  * Checks if a bash command is expected to produce no stdout on success.
- * Used to show "Done" instead of "(No output)" in the UI.
+ * Used to show "Done" instead of "(无输出)" in the UI.
  */
 function isSilentBashCommand(command: string): boolean {
   let partsWithOperators: string[];

@@ -24,7 +24,7 @@ export function NotebookEditToolUseRejectedMessage(t0) {
     verbose
   } = t0;
   const edit_mode = t1 === undefined ? "replace" : t1;
-  const operation = edit_mode === "delete" ? "delete" : `${edit_mode} cell in`;
+  const operation = edit_mode === "delete" ? "删除" : `${edit_mode} 单元格于`;
   let t2;
   if ($[0] !== operation) {
     t2 = <Text color="subtle">User rejected {operation} </Text>;

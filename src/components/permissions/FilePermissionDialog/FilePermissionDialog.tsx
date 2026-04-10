@@ -196,7 +196,7 @@ export function FilePermissionDialog<T extends ToolInput = ToolInput>({
       <Box paddingX={1} marginTop={1}>
         <Text dimColor>
           Esc to cancel
-          {(focusedOption === 'yes' && !yesInputMode || focusedOption === 'no' && !noInputMode) && ' · Tab to amend'}
+          {(focusedOption === 'yes' && !yesInputMode || focusedOption === 'no' && !noInputMode) && ' · Tab 修改'}
         </Text>
       </Box>
     </>;

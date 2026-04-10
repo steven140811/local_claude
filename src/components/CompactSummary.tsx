@@ -81,7 +81,7 @@ export function CompactSummary(t0) {
   }
   let t3;
   if ($[14] !== isTranscriptMode) {
-    t3 = !isTranscriptMode && <Text dimColor={true}>{" "}<ConfigurableShortcutHint action="app:toggleTranscript" context="Global" fallback="ctrl+o" description="expand" parens={true} /></Text>;
+    t3 = !isTranscriptMode && <Text dimColor={true}>{" "}<ConfigurableShortcutHint action="app:toggleTranscript" context="Global" fallback="ctrl+o" description="展开" parens={true} /></Text>;
     $[14] = isTranscriptMode;
     $[15] = t3;
   } else {

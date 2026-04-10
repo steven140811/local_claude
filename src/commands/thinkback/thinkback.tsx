@@ -280,23 +280,23 @@ function ThinkbackMenu(t0) {
   let t1;
   if ($[0] !== hasGenerated) {
     t1 = hasGenerated ? [{
-      label: "Play animation",
+      label: "播放动画",
       value: "play" as const,
       description: "Watch your year in review"
     }, {
-      label: "Edit content",
+      label: "编辑内容",
       value: "edit" as const,
       description: "Modify the animation"
     }, {
-      label: "Fix errors",
+      label: "修复错误",
       value: "fix" as const,
       description: "Fix validation or rendering issues"
     }, {
-      label: "Regenerate",
+      label: "重新生成",
       value: "regenerate" as const,
       description: "Create a new animation from scratch"
     }] : [{
-      label: "Let's go!",
+      label: "开始！",
       value: "regenerate" as const,
       description: "Generate your personalized animation"
     }];

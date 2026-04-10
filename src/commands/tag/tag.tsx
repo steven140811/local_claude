@@ -39,10 +39,10 @@ function ConfirmRemoveTag(t0) {
   let t4;
   if ($[4] === Symbol.for("react.memo_cache_sentinel")) {
     t4 = [{
-      label: "Yes, remove tag",
+      label: "是，移除标签",
       value: "yes"
     }, {
-      label: "No, keep tag",
+      label: "否，保留标签",
       value: "no"
     }];
     $[4] = t4;

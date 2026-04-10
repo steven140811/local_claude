@@ -41,7 +41,7 @@ export function ShellProgress(t0) {
       {
         let t1;
         if ($[0] === Symbol.for("react.memo_cache_sentinel")) {
-          t1 = <TaskStatusText status="completed" label="done" />;
+          t1 = <TaskStatusText status="completed" label="完成" />;
           $[0] = t1;
         } else {
           t1 = $[0];

@@ -27,7 +27,7 @@ type Props = {
  *   action="app:toggleTranscript"
  *   context="Global"
  *   fallback="ctrl+o"
- *   description="expand"
+ *   description="展开"
  * />
  */
 export function ConfigurableShortcutHint(t0) {

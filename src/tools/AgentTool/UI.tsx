@@ -349,8 +349,8 @@ export function renderToolResultMessage(data: Output, progressMessagesForMessage
             {!isTranscriptMode && <Text dimColor>
                 {' ('}
                 <Byline>
-                  <KeyboardShortcutHint shortcut="↓" action="manage" />
-                  {prompt && <ConfigurableShortcutHint action="app:toggleTranscript" context="Global" fallback="ctrl+o" description="expand" />}
+                  <KeyboardShortcutHint shortcut="↓" action="管理" />
+                  {prompt && <ConfigurableShortcutHint action="app:toggleTranscript" context="Global" fallback="ctrl+o" description="展开" />}
                 </Byline>
                 {')'}
               </Text>}
@@ -497,7 +497,7 @@ export function renderToolUseProgressMessage(progressMessages: ProgressMessage<P
           In progress… · <Text bold>{toolUseCount}</Text> tool{' '}
           {toolUseCount === 1 ? 'use' : 'uses'}
           {tokens && ` · ${formatNumber(tokens)} tokens`} ·{' '}
-          <ConfigurableShortcutHint action="app:toggleTranscript" context="Global" fallback="ctrl+o" description="expand" parens />
+          <ConfigurableShortcutHint action="app:toggleTranscript" context="Global" fallback="ctrl+o" description="展开" parens />
         </Text>
       </MessageResponse>;
   }
@@ -742,7 +742,7 @@ export function renderGroupedAgentToolUse(toolUses: Array<{
           {allComplete ? allAsync ? <>
                 <Text bold>{toolUses.length}</Text> background agents launched{' '}
                 <Text dimColor>
-                  <KeyboardShortcutHint shortcut="↓" action="manage" parens />
+                  <KeyboardShortcutHint shortcut="↓" action="管理" parens />
                 </Text>
               </> : <>
                 <Text bold>{toolUses.length}</Text>{' '}

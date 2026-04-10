@@ -59,7 +59,7 @@ export function ChannelDowngradeDialog(t0) {
   let t5;
   if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
     t5 = {
-      label: "Allow possible downgrade to stable version",
+      label: "允许降级到稳定版本",
       value: "downgrade" as ChannelDowngradeChoice
     };
     $[7] = t5;
@@ -89,7 +89,7 @@ export function ChannelDowngradeDialog(t0) {
   }
   let t9;
   if ($[13] !== handleCancel || $[14] !== t3 || $[15] !== t8) {
-    t9 = <Dialog title="Switch to Stable Channel" onCancel={handleCancel} color="permission" hideBorder={true} hideInputGuide={true}>{t3}{t4}{t8}</Dialog>;
+    t9 = <Dialog title="切换到稳定版频道" onCancel={handleCancel} color="permission" hideBorder={true} hideInputGuide={true}>{t3}{t4}{t8}</Dialog>;
     $[13] = handleCancel;
     $[14] = t3;
     $[15] = t8;

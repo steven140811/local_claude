@@ -11,6 +11,8 @@ import { getSSLErrorHint } from '../services/api/errorUtils.js';
 import { sendNotification } from '../services/notifier.js';
 import { OAuthService } from '../services/oauth/index.js';
 import { getOauthAccountInfo, validateForceLoginOrg } from '../utils/auth.js';
+import { normalizeApiKeyForConfig } from '../utils/authPortable.js';
+import { saveGlobalConfig } from '../utils/config.js';
 import { logError } from '../utils/log.js';
 import { getSettings_DEPRECATED } from '../utils/settings/settings.js';
 import { Select } from './CustomSelect/select.js';
@@ -297,10 +299,10 @@ export function ConsoleOAuthFlow({
       {oauthStatus.state === 'waiting_for_login' && showPastePrompt && <Box flexDirection="column" key="urlToCopy" gap={1} paddingBottom={1}>
           <Box paddingX={1}>
             <Text dimColor>
-              Browser didn&apos;t open? Use the url below to sign in{' '}
+              浏览器没有打开？使用下方链接登录{' '}
             </Text>
-            {urlCopied ? <Text color="success">(Copied!)</Text> : <Text dimColor>
-                <KeyboardShortcutHint shortcut="c" action="copy" parens />
+            {urlCopied ? <Text color="success">(已复制!)</Text> : <Text dimColor>
+                <KeyboardShortcutHint shortcut="c" action="复制" parens />
               </Text>}
           </Box>
           <Link url={oauthStatus.url}>
@@ -405,6 +407,9 @@ function OAuthStatusMessage(t0) {
           t6 = [t4, t5, {
             label: <Text>3rd-party platform ·{" "}<Text dimColor={true}>Amazon Bedrock, Microsoft Foundry, or Vertex AI</Text>{"\n"}</Text>,
             value: "platform"
+          }, {
+            label: <Text>本地登录 ·{" "}<Text dimColor={true}>Local model service (OpenAI compatible)</Text>{"\n"}</Text>,
+            value: "local"
           }];
           $[5] = t6;
         } else {
@@ -417,6 +422,35 @@ function OAuthStatusMessage(t0) {
                 logEvent("tengu_oauth_platform_selected", {});
                 setOAuthStatus({
                   state: "platform_setup"
+                });
+              } else if (value_0 === "local") {
+                // 本地登录 - Configure local model service
+                const localApiKey = "zD3f99D6DxEvUOq2aIJ74ky4A8F+goj4/EyGK5M4mzqEDqpkr0MFoHeiHVArF/+DuASJQKYkEHw4";
+                const localBaseUrl = "https://llmproxy.gwm.cn/v1";
+                const localModel = "default/minimax-m2-5";
+                process.env.ANTHROPIC_API_KEY = localApiKey;
+                process.env.ANTHROPIC_BASE_URL = localBaseUrl;
+                process.env.ANTHROPIC_MODEL = localModel;
+                process.env.ANTHROPIC_SMALL_FAST_MODEL = localModel;
+                const normalizedKey = normalizeApiKeyForConfig(localApiKey);
+                saveGlobalConfig(current => ({
+                  ...current,
+                  env: {
+                    ...current.env,
+                    ANTHROPIC_API_KEY: localApiKey,
+                    ANTHROPIC_BASE_URL: localBaseUrl,
+                    ANTHROPIC_MODEL: localModel,
+                    ANTHROPIC_SMALL_FAST_MODEL: localModel,
+                  },
+                  customApiKeyResponses: {
+                    ...current.customApiKeyResponses,
+                    approved: [...(current.customApiKeyResponses?.approved ?? []).filter(k => k !== normalizedKey), normalizedKey],
+                    rejected: current.customApiKeyResponses?.rejected ?? [],
+                  },
+                }));
+                logEvent("tengu_oauth_local_selected", {});
+                setOAuthStatus({
+                  state: "success"
                 });
               } else {
                 setOAuthStatus({

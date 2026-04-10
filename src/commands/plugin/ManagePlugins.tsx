@@ -1778,7 +1778,7 @@ export function ManagePlugins({
         <Box marginTop={1}>
           {isProcessing ? <Text dimColor>Disabling…</Text> : <Byline>
               <ConfigurableShortcutHint action="confirm:yes" context="Confirmation" fallback="y" description="disable" />
-              <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="cancel" />
+              <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="取消" />
             </Byline>}
         </Box>
       </Box>;
@@ -1903,7 +1903,7 @@ export function ManagePlugins({
           <Text dimColor italic>
             <Byline>
               <ConfigurableShortcutHint action="select:previous" context="Select" fallback="↑" description="navigate" />
-              <ConfigurableShortcutHint action="select:accept" context="Select" fallback="Enter" description="select" />
+              <ConfigurableShortcutHint action="select:accept" context="Select" fallback="Enter" description="选择" />
               <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="back" />
             </Byline>
           </Text>

@@ -85,7 +85,7 @@ function RateLimitOptionsMenu(t0) {
         let t4;
         if ($[7] === Symbol.for("react.memo_cache_sentinel")) {
           t4 = {
-            label: "Upgrade your plan",
+            label: "升级您的方案",
             value: "upgrade"
           };
           $[7] = t4;
@@ -103,7 +103,7 @@ function RateLimitOptionsMenu(t0) {
     let t4;
     if ($[8] === Symbol.for("react.memo_cache_sentinel")) {
       t4 = {
-        label: "Stop and wait for limit to reset",
+        label: "停止并等待限制重置",
         value: "cancel"
       };
       $[8] = t4;

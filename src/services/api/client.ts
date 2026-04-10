@@ -10,6 +10,10 @@ import {
   refreshAndGetAwsCredentials,
   refreshGcpCredentialsIfNeeded,
 } from 'src/utils/auth.js'
+import {
+  shouldUseOpenAICompat,
+  createOpenAICompatFetch,
+} from './openaiCompat.js'
 import { getUserAgent } from 'src/utils/http.js'
 import { getSmallFastModel } from 'src/utils/model/model.js'
 import {
@@ -138,6 +142,13 @@ export async function getAnthropicClient({
 
   const resolvedFetch = buildFetch(fetchOverride, source)
 
+  // When ANTHROPIC_BASE_URL points to an OpenAI-compatible endpoint,
+  // wrap the fetch with a translation layer that converts Anthropic SDK
+  // requests/responses to/from the OpenAI chat/completions format.
+  const finalFetch = shouldUseOpenAICompat()
+    ? createOpenAICompatFetch(resolvedFetch ?? (globalThis.fetch as any))
+    : resolvedFetch
+
   const ARGS = {
     defaultHeaders,
     maxRetries,
@@ -146,8 +157,8 @@ export async function getAnthropicClient({
     fetchOptions: getProxyFetchOptions({
       forAnthropicAPI: true,
     }) as ClientOptions['fetchOptions'],
-    ...(resolvedFetch && {
-      fetch: resolvedFetch,
+    ...(finalFetch && {
+      fetch: finalFetch,
     }),
   }
   if (isEnvTruthy(process.env.CLAUDE_CODE_USE_BEDROCK)) {

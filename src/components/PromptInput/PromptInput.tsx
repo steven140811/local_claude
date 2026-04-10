@@ -819,7 +819,7 @@ function PromptInput({
           key: 'stash-hint',
           jsx: <Text dimColor>
               Tip:{' '}
-              <ConfigurableShortcutHint action="chat:stash" context="Chat" fallback="ctrl+s" description="stash" />
+              <ConfigurableShortcutHint action="chat:stash" context="Chat" fallback="ctrl+s" description="暂存" />
             </Text>,
           priority: 'immediate',
           timeoutMs: FOOTER_TEMPORARY_STATUS_TIMEOUT

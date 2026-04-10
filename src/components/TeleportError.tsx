@@ -152,11 +152,11 @@ export function TeleportError(t0) {
         }
         let t10;
         if ($[17] === Symbol.for("react.memo_cache_sentinel")) {
-          t10 = <Dialog title="Log in to Claude" onCancel={onCancel}>{t9}<Select options={[{
-              label: "Login with Claude account",
+          t10 = <Dialog title="登录 Claude" onCancel={onCancel}>{t9}<Select options={[{
+              label: "使用 Claude 账户登录",
               value: "login"
             }, {
-              label: "Exit",
+              label: "退出",
               value: "exit"
             }]} onChange={handleLoginDialogSelect} /></Dialog>;
           $[17] = t10;

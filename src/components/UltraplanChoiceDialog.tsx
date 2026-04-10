@@ -78,7 +78,7 @@ export function UltraplanChoiceDialog({
 
   return (
     <Dialog
-      title="Ultraplan ready"
+      title="Ultraplan 就绪"
       onCancel={() => handleChoice('dismiss')}
     >
       <Box flexDirection="column" gap={1}>

@@ -105,7 +105,7 @@ export function PlanApprovalResponseDisplay(t0) {
   }
   let t2;
   if ($[7] !== response.feedback) {
-    t2 = response.feedback && <Box marginTop={1} borderStyle="dashed" borderColor="subtle" borderLeft={false} borderRight={false} paddingX={1}><Text>Feedback: {response.feedback}</Text></Box>;
+    t2 = response.feedback && <Box marginTop={1} borderStyle="dashed" borderColor="subtle" borderLeft={false} borderRight={false} paddingX={1}><Text>反馈: {response.feedback}</Text></Box>;
     $[7] = response.feedback;
     $[8] = t2;
   } else {
@@ -113,7 +113,7 @@ export function PlanApprovalResponseDisplay(t0) {
   }
   let t3;
   if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
-    t3 = <Box marginTop={1}><Text dimColor={true}>Please revise your plan based on the feedback and call ExitPlanMode again.</Text></Box>;
+    t3 = <Box marginTop={1}><Text dimColor={true}>请根据反馈修改您的计划，然后重新调用 ExitPlanMode。</Text></Box>;
     $[9] = t3;
   } else {
     t3 = $[9];
@@ -161,7 +161,7 @@ function getPlanApprovalSummary(content: string): string | null {
     if (response.approved) {
       return '[Plan Approved] You can now proceed with implementation';
     } else {
-      return `[Plan Rejected] ${response.feedback || 'Please revise your plan'}`;
+      return `[Plan Rejected] ${response.feedback || '请修改您的计划'}`;
     }
   }
   return null;

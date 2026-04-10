@@ -120,7 +120,7 @@ export function GenerateStep(): ReactNode {
   };
   const subtitle = 'Describe what this agent should do and when it should be used (be comprehensive for best results)';
   if (isGenerating) {
-    return <WizardDialogLayout subtitle={subtitle} footerText={<ConfigurableShortcutHint action="confirm:no" context="Settings" fallback="Esc" description="cancel" />}>
+    return <WizardDialogLayout subtitle={subtitle} footerText={<ConfigurableShortcutHint action="confirm:no" context="Settings" fallback="Esc" description="取消" />}>
         <Box flexDirection="row" alignItems="center">
           <Spinner />
           <Text color="suggestion"> Generating agent from description...</Text>
@@ -130,7 +130,7 @@ export function GenerateStep(): ReactNode {
   return <WizardDialogLayout subtitle={subtitle} footerText={<Byline>
           <ConfigurableShortcutHint action="confirm:yes" context="Confirmation" fallback="Enter" description="submit" />
           <ConfigurableShortcutHint action="chat:externalEditor" context="Chat" fallback="ctrl+g" description="open in editor" />
-          <ConfigurableShortcutHint action="confirm:no" context="Settings" fallback="Esc" description="go back" />
+          <ConfigurableShortcutHint action="confirm:no" context="Settings" fallback="Esc" description="返回" />
         </Byline>}>
       <Box flexDirection="column">
         {error && <Box marginBottom={1}>

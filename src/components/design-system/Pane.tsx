@@ -27,7 +27,7 @@ type PaneProps = {
  *
  * @example
  * <Pane color="permission">
- *   <Tabs title="Sandbox:">...</Tabs>
+ *   <Tabs title="沙箱：">...</Tabs>
  * </Pane>
  */
 export function Pane(t0) {

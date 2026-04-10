@@ -269,7 +269,7 @@ export function ToolSelector(t0) {
     navigableItems = [];
     navigableItems.push({
       id: "continue",
-      label: "Continue",
+      label: "继续",
       action: handleConfirm,
       isContinue: true
     });
@@ -356,7 +356,7 @@ export function ToolSelector(t0) {
       if (mcpServerBuckets.length > 0) {
         navigableItems.push({
           id: "mcp-servers-header",
-          label: "MCP Servers:",
+          label: "MCP 服务器：",
           action: _temp6,
           isHeader: true
         });
@@ -378,7 +378,7 @@ export function ToolSelector(t0) {
         });
         navigableItems.push({
           id: "tools-header",
-          label: "Individual Tools:",
+          label: "单独工具：",
           action: _temp8,
           isHeader: true
         });

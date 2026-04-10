@@ -168,7 +168,7 @@ export function SandboxSettings(t0) {
   useKeybindings(t11, t12);
   let t13;
   if ($[18] !== handleSelect || $[19] !== onComplete || $[20] !== options || $[21] !== showSocketWarning) {
-    t13 = <Tab key="mode" title="Mode"><SandboxModeTab showSocketWarning={showSocketWarning} options={options} onSelect={handleSelect} onComplete={onComplete} /></Tab>;
+    t13 = <Tab key="mode" title="模式"><SandboxModeTab showSocketWarning={showSocketWarning} options={options} onSelect={handleSelect} onComplete={onComplete} /></Tab>;
     $[18] = handleSelect;
     $[19] = onComplete;
     $[20] = options;
@@ -180,7 +180,7 @@ export function SandboxSettings(t0) {
   const modeTab = t13;
   let t14;
   if ($[23] !== onComplete) {
-    t14 = <Tab key="overrides" title="Overrides"><SandboxOverridesTab onComplete={onComplete} /></Tab>;
+    t14 = <Tab key="overrides" title="覆盖设置"><SandboxOverridesTab onComplete={onComplete} /></Tab>;
     $[23] = onComplete;
     $[24] = t14;
   } else {
@@ -189,7 +189,7 @@ export function SandboxSettings(t0) {
   const overridesTab = t14;
   let t15;
   if ($[25] === Symbol.for("react.memo_cache_sentinel")) {
-    t15 = <Tab key="config" title="Config"><SandboxConfigTab /></Tab>;
+    t15 = <Tab key="config" title="配置"><SandboxConfigTab /></Tab>;
     $[25] = t15;
   } else {
     t15 = $[25];
@@ -198,7 +198,7 @@ export function SandboxSettings(t0) {
   const hasErrors = depCheck.errors.length > 0;
   let t16;
   if ($[26] !== depCheck || $[27] !== hasErrors || $[28] !== hasWarnings || $[29] !== modeTab || $[30] !== overridesTab) {
-    t16 = hasErrors ? [<Tab key="dependencies" title="Dependencies"><SandboxDependenciesTab depCheck={depCheck} /></Tab>] : [modeTab, ...(hasWarnings ? [<Tab key="dependencies" title="Dependencies"><SandboxDependenciesTab depCheck={depCheck} /></Tab>] : []), overridesTab, configTab];
+    t16 = hasErrors ? [<Tab key="dependencies" title="依赖"><SandboxDependenciesTab depCheck={depCheck} /></Tab>] : [modeTab, ...(hasWarnings ? [<Tab key="dependencies" title="依赖"><SandboxDependenciesTab depCheck={depCheck} /></Tab>] : []), overridesTab, configTab];
     $[26] = depCheck;
     $[27] = hasErrors;
     $[28] = hasWarnings;
@@ -211,7 +211,7 @@ export function SandboxSettings(t0) {
   const tabs = t16;
   let t17;
   if ($[32] !== tabs) {
-    t17 = <Pane color="permission"><Tabs title="Sandbox:" color="permission" defaultTab="Mode">{tabs}</Tabs></Pane>;
+    t17 = <Pane color="permission"><Tabs title="沙箱：" color="permission" defaultTab="Mode">{tabs}</Tabs></Pane>;
     $[32] = tabs;
     $[33] = t17;
   } else {

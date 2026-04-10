@@ -122,7 +122,7 @@ function ClaudeInChromeMenu(t0) {
       let t5;
       if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
         t5 = {
-          label: "Install Chrome extension",
+          label: "安装 Chrome 扩展",
           value: "install-extension"
         };
         $[9] = t5;
@@ -251,7 +251,7 @@ function ClaudeInChromeMenu(t0) {
   }
   let t12;
   if ($[38] !== t11 || $[39] !== t5) {
-    t12 = <Dialog title="Claude in Chrome (Beta)" onCancel={t5} color="chromeYellow">{t11}</Dialog>;
+    t12 = <Dialog title="Claude in Chrome（测试版）" onCancel={t5} color="chromeYellow">{t11}</Dialog>;
     $[38] = t11;
     $[39] = t5;
     $[40] = t12;

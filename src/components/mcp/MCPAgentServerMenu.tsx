@@ -97,7 +97,7 @@ export function MCPAgentServerMenu({
         <Box marginLeft={3}>
           <Text dimColor>
             Return here after authenticating in your browser.{' '}
-            <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="go back" />
+            <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="返回" />
           </Text>
         </Box>
       </Box>;
@@ -107,22 +107,22 @@ export function MCPAgentServerMenu({
   // Only show authenticate option for HTTP/SSE servers
   if (agentServer.needsAuth) {
     menuOptions.push({
-      label: agentServer.isAuthenticated ? 'Re-authenticate' : 'Authenticate',
+      label: agentServer.isAuthenticated ? '重新认证' : '认证',
       value: 'auth'
     });
   }
   menuOptions.push({
-    label: 'Back',
+    label: '返回',
     value: 'back'
   });
-  return <Dialog title={`${capitalizedServerName} MCP Server`} subtitle="agent-only" onCancel={onCancel} inputGuide={exitState => exitState.pending ? <Text>Press {exitState.keyName} again to exit</Text> : <Byline>
-            <KeyboardShortcutHint shortcut="↑↓" action="navigate" />
-            <KeyboardShortcutHint shortcut="Enter" action="confirm" />
-            <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="go back" />
+  return <Dialog title={`${capitalizedServerName} MCP 服务器`} subtitle="仅代理" onCancel={onCancel} inputGuide={exitState => exitState.pending ? <Text>再次按 {exitState.keyName} 退出</Text> : <Byline>
+            <KeyboardShortcutHint shortcut="↑↓" action="导航" />
+            <KeyboardShortcutHint shortcut="Enter" action="确认" />
+            <ConfigurableShortcutHint action="confirm:no" context="Confirmation" fallback="Esc" description="返回" />
           </Byline>}>
       <Box flexDirection="column" gap={0}>
         <Box>
-          <Text bold>Type: </Text>
+          <Text bold>类型: </Text>
           <Text dimColor>{agentServer.transport}</Text>
         </Box>
 
@@ -132,38 +132,38 @@ export function MCPAgentServerMenu({
           </Box>}
 
         {agentServer.command && <Box>
-            <Text bold>Command: </Text>
+            <Text bold>命令: </Text>
             <Text dimColor>{agentServer.command}</Text>
           </Box>}
 
         <Box>
-          <Text bold>Used by: </Text>
+          <Text bold>使用者: </Text>
           <Text dimColor>{agentServer.sourceAgents.join(', ')}</Text>
         </Box>
 
         <Box marginTop={1}>
-          <Text bold>Status: </Text>
+          <Text bold>状态: </Text>
           <Text>
-            {color('inactive', theme)(figures.radioOff)} not connected
-            (agent-only)
+            {color('inactive', theme)(figures.radioOff)} 未连接
+            （仅代理模式）
           </Text>
         </Box>
 
         {agentServer.needsAuth && <Box>
-            <Text bold>Auth: </Text>
-            {agentServer.isAuthenticated ? <Text>{color('success', theme)(figures.tick)} authenticated</Text> : <Text>
-                {color('warning', theme)(figures.triangleUpOutline)} may need
-                authentication
+            <Text bold>认证: </Text>
+            {agentServer.isAuthenticated ? <Text>{color('success', theme)(figures.tick)} 已认证</Text> : <Text>
+                {color('warning', theme)(figures.triangleUpOutline)} 可能需要
+                认证
               </Text>}
           </Box>}
       </Box>
 
       <Box>
-        <Text dimColor>This server connects only when running the agent.</Text>
+        <Text dimColor>此服务器仅在运行代理时连接。</Text>
       </Box>
 
       {error && <Box>
-          <Text color="error">Error: {error}</Text>
+          <Text color="error">错误: {error}</Text>
         </Box>}
 
       <Box>

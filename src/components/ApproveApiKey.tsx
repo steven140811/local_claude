@@ -67,7 +67,7 @@ export function ApproveApiKey(t0) {
   }
   let t4;
   if ($[6] !== customApiKeyTruncated) {
-    t4 = <Text>{t3}<Text>: sk-ant-...{customApiKeyTruncated}</Text></Text>;
+    t4 = <Text>{t3}<Text>: ...{customApiKeyTruncated}</Text></Text>;
     $[6] = customApiKeyTruncated;
     $[7] = t4;
   } else {
@@ -83,7 +83,7 @@ export function ApproveApiKey(t0) {
   let t6;
   if ($[9] === Symbol.for("react.memo_cache_sentinel")) {
     t6 = {
-      label: "Yes",
+      label: "是",
       value: "yes"
     };
     $[9] = t6;
@@ -110,7 +110,7 @@ export function ApproveApiKey(t0) {
   }
   let t9;
   if ($[13] !== t2 || $[14] !== t4 || $[15] !== t8) {
-    t9 = <Dialog title="Detected a custom API key in your environment" color="warning" onCancel={t2}>{t4}{t5}{t8}</Dialog>;
+    t9 = <Dialog title="检测到环境中的自定义 API 密钥" color="warning" onCancel={t2}>{t4}{t5}{t8}</Dialog>;
     $[13] = t2;
     $[14] = t4;
     $[15] = t8;
