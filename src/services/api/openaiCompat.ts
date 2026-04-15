@@ -130,7 +130,8 @@ function convertMessages(
 
   for (const msg of anthropicMessages) {
     if (msg.role === 'assistant') {
-      // Assistant messages may contain text + tool_use blocks
+      // Assistant messages may contain text + tool_use + thinking blocks
+      // Skip thinking blocks - only keep text and tool_use
       if (typeof msg.content === 'string') {
         out.push({ role: 'assistant', content: msg.content })
       } else if (Array.isArray(msg.content)) {
@@ -202,34 +203,43 @@ function convertMessages(
 }
 
 function convertTools(tools: AnthropicTool[]): OpenAITool[] {
-  return tools.map((t) => ({
-    type: 'function' as const,
-    function: {
-      name: t.name,
-      description: t.description,
-      parameters: t.input_schema,
-    },
-  }))
+  return tools
+    .filter((t) => {
+      // Only convert regular tool definitions, skip special types
+      // (e.g. computer_20241022, text_editor_20241022, bash_20241022)
+      if (t.type && t.type !== 'custom' && !t.input_schema) return false
+      return true
+    })
+    .map((t) => ({
+      type: 'function' as const,
+      function: {
+        name: t.name,
+        description: t.description ?? '',
+        parameters: t.input_schema ?? { type: 'object', properties: {} },
+      },
+    }))
 }
 
-function buildOpenAIRequestBody(body: AnthropicRequestBody): unknown {
+function buildOpenAIRequestBody(body: AnthropicRequestBody, includeTools = true): unknown {
   const openaiBody: Record<string, unknown> = {
     model: body.model,
     messages: convertMessages(body.messages, body.system),
     stream: body.stream ?? false,
   }
 
-  if (body.max_tokens != null) openaiBody.max_tokens = body.max_tokens
+  // Cap max_tokens to a reasonable value (many models reject very large values)
+  if (body.max_tokens != null) {
+    openaiBody.max_tokens = Math.min(body.max_tokens, 16384)
+  }
   if (body.temperature != null) openaiBody.temperature = body.temperature
   if (body.top_p != null) openaiBody.top_p = body.top_p
   if (body.stop_sequences) openaiBody.stop = body.stop_sequences
 
-  if (body.tools && body.tools.length > 0) {
-    openaiBody.tools = convertTools(body.tools)
-  }
+  // NOTE: Do NOT send top_k — not supported by OpenAI-compatible APIs
+  // NOTE: Do NOT send stream_options — many proxies (minimax etc.) reject it
 
-  if (body.stream) {
-    openaiBody.stream_options = { include_usage: true }
+  if (includeTools && body.tools && body.tools.length > 0) {
+    openaiBody.tools = convertTools(body.tools)
   }
 
   return openaiBody
@@ -558,6 +568,16 @@ export function createOpenAICompatFetch(
     const openaiBody = buildOpenAIRequestBody(anthropicBody)
     const newUrl = rewriteUrl(url)
 
+    // Debug logging
+    if (process.env.OPENAI_COMPAT_DEBUG) {
+      console.error(`[openaiCompat] URL: ${newUrl}`)
+      console.error(`[openaiCompat] Model: ${anthropicBody.model}`)
+      console.error(`[openaiCompat] Stream: ${anthropicBody.stream}`)
+      console.error(`[openaiCompat] Tools: ${anthropicBody.tools?.length ?? 0}`)
+      console.error(`[openaiCompat] Messages: ${anthropicBody.messages?.length ?? 0}`)
+      console.error(`[openaiCompat] Body keys: ${Object.keys(openaiBody as Record<string, unknown>).join(', ')}`)
+    }
+
     // Rewrite headers: x-api-key → Authorization: Bearer
     const headers = new Headers(init.headers)
     const apiKey = headers.get('x-api-key')
@@ -577,11 +597,30 @@ export function createOpenAICompatFetch(
       body: JSON.stringify(openaiBody),
     }
 
-    const response = await innerFetch(newUrl, newInit)
+    let response = await innerFetch(newUrl, newInit)
+
+    // If 400 and we sent tools, retry without tools (some models don't support function calling)
+    if (response.status === 400 && anthropicBody.tools && anthropicBody.tools.length > 0) {
+      if (process.env.OPENAI_COMPAT_DEBUG) {
+        const errBody = await response.clone().text()
+        console.error(`[openaiCompat] 400 with tools, retrying without. Error: ${errBody}`)
+      }
+      const openaiBodyNoTools = buildOpenAIRequestBody(anthropicBody, false)
+      const retryInit: RequestInit = {
+        ...init,
+        method: 'POST',
+        headers,
+        body: JSON.stringify(openaiBodyNoTools),
+      }
+      response = await innerFetch(newUrl, retryInit)
+    }
 
     if (!response.ok) {
       // Pass through error responses, but wrap in a format the SDK understands
       const errorBody = await response.text()
+      if (process.env.OPENAI_COMPAT_DEBUG) {
+        console.error(`[openaiCompat] Error ${response.status}: ${errorBody}`)
+      }
       return new Response(
         JSON.stringify({
           type: 'error',

@@ -6,3 +6,4 @@ cli-dev.exe
 cli.exe
 *.exe
 .claude/
+*.bun-build
